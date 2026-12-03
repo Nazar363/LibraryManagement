@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using LibraryManagement.Api.DTOs;
 using LibraryManagement.Data.Models;
 using System.Linq.Expressions;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 // using Microsoft.AspNetCore.Mvc;
 // using Microsoft.EntityFrameworkCore;
 // using LibraryManagement.Data.Data;
@@ -81,6 +83,34 @@ public class BooksController : ControllerBase
         await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(GetById), new { id = book.Id }, await _context.Books
             .Where(b => b.Id == book.Id)
+            .Select(ToDto)
+            .FirstAsync());
+    }
+    [HttpPost("with-author")]
+    public async Task<ActionResult<BookDto>> CreateWithProcedure(BookWithAuthorCreateDto dto)
+    {
+        List<int> ids;
+        try
+        {
+            ids = await _context.Database
+            .SqlQuery<int>($"EXEC usp_AddBookWithAuthor @Title = {dto.Title}, @PublishYear = {dto.PublishYear}, @Pages = {dto.Pages}, @Isbn = {dto.Isbn}, @PublisherId = {dto.PublisherId}, @AuthorId = {dto.AuthorId}")
+            .ToListAsync(); 
+        }
+        catch(SqlException ex)
+        {
+            switch (ex.Number)
+            {
+                case 2627:
+                    return Conflict("Violation of uniqueness");
+                case 547:
+                    return BadRequest("Violation of foreign key"); 
+                default:
+                    throw;
+            }
+        }
+        var bookId = ids.First();
+        return CreatedAtAction(nameof(GetById), new { id = bookId }, await _context.Books
+            .Where(b => b.Id == bookId)
             .Select(ToDto)
             .FirstAsync());
     }
