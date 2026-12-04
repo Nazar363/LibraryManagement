@@ -1,0 +1,45 @@
+USE master
+GO
+IF DB_ID('LibraryReportsDb') IS NOT NULL
+BEGIN
+    ALTER DATABASE LibraryReportsDb SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE LibraryReportsDb;
+END
+GO
+
+CREATE DATABASE LibraryReportsDb;
+GO
+
+USE LibraryReportsDb;
+GO
+CREATE TABLE Publisher (
+    Id   INT PRIMARY KEY,
+    Name NVARCHAR(100)  NOT NULL
+);
+GO
+CREATE TABLE Author (
+    Id   INT PRIMARY KEY,
+    FullName NVARCHAR(150) NOT NULL
+);
+GO
+CREATE TABLE Book(
+    Id   INT PRIMARY KEY,
+    Title NVARCHAR(200) NOT NULL,
+    PublisherId INT NOT NULL,
+    FOREIGN KEY (PublisherId) REFERENCES Publisher(Id)
+);
+GO
+CREATE TABLE BookAuthor(
+    BookId INT NOT NULL,
+    AuthorId INT NOT NULL,
+    FOREIGN KEY (BookId) REFERENCES Book(Id),
+    FOREIGN KEY (AuthorId) REFERENCES Author(Id),
+    PRIMARY KEY (BookId,AuthorId)
+);
+GO
+CREATE TABLE BookCopy(
+    Id INT PRIMARY KEY,
+    BookId INT NOT NULL,
+    FOREIGN KEY (BookId) REFERENCES Book(Id),
+);
+GO

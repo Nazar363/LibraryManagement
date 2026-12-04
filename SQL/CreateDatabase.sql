@@ -80,3 +80,7 @@ CREATE TABLE Loan(
     CHECK(DueDate > LoanDate)
 );
 GO
+CREATE UNIQUE INDEX UX_Loan_OpenPerCopy
+ON Loan (BookCopyId)
+WHERE ReturnDate IS NULL;
+GO
