@@ -3,9 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LibraryManagement.Api.DTOs;
 using LibraryManagement.Data.Models;
-// using Microsoft.AspNetCore.Mvc;
-// using Microsoft.EntityFrameworkCore;
-// using LibraryManagement.Data.Data;
 namespace LibraryManagement.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
@@ -43,7 +40,7 @@ public class PublishersController : ControllerBase
         var publisher = new Publisher { Name = dto.Name };
         if(await _context.Publishers.AnyAsync(p => p.Name == dto.Name))
         {
-            return Conflict("Author already exists");
+            return Conflict("Publisher already exists");
         }
         _context.Publishers.Add(publisher);
         await _context.SaveChangesAsync();
@@ -59,7 +56,7 @@ public class PublishersController : ControllerBase
         }
                 if(await _context.Publishers.AnyAsync(p => p.Name == dto.Name && p.Id != id))
         {
-            return Conflict("Author already exists");
+            return Conflict("Publisher already exists");
         }
         publisher.Name = dto.Name; 
         await _context.SaveChangesAsync();

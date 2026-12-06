@@ -5,10 +5,6 @@ using LibraryManagement.Api.DTOs;
 using LibraryManagement.Data.Models;
 using System.Linq.Expressions;
 using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
-// using Microsoft.AspNetCore.Mvc;
-// using Microsoft.EntityFrameworkCore;
-// using LibraryManagement.Data.Data;
 namespace LibraryManagement.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]

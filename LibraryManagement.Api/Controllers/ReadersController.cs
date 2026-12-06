@@ -3,9 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LibraryManagement.Api.DTOs;
 using LibraryManagement.Data.Models;
-// using Microsoft.AspNetCore.Mvc;
-// using Microsoft.EntityFrameworkCore;
-// using LibraryManagement.Data.Data;
 namespace LibraryManagement.Api.Controllers;
 [ApiController]
 [Route("api/[controller]")]
