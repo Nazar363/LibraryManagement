@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Облік бібліотеки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Облік бібліотеки</h1>
+    <nav id="tabs" aria-label="Розділи"></nav>
+  </header>
+
+  <main id="view"></main>
+
+  <footer>
+    Електронний каталог бібліотеки · <a href="/swagger" target="_blank" rel="noopener">Swagger (документація API)</a>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="formDialog">
+    <form id="dialogForm" novalidate>
+      <h2 id="dialogTitle"></h2>
+      <div id="dialogFields"></div>
+      <p id="dialogError" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialogCancel" class="btn">Скасувати</button>
+        <button type="submit" class="btn btn-primary">Зберегти</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
